@@ -25,7 +25,7 @@ WHY THESE RUN OPTIONS. All three were measured, not chosen.
   listwise      beats pointwise. Qwen3.8-27B on the Broockman archive:
                 +0.3468 against +0.1450 in Pearson r. On the Voelkel archive:
                 +0.6558 against +0.5795.
-  temperature   0.85 with 8 draws. 0 of 20 paired tests separated the
+  temperature   0.5 with 8 draws. 0 of 20 paired tests separated the
                 temperatures, so the choice is free. The 8-draw ensemble is
                 load-bearing: at temperature 0, a reshuffle of the arm order
                 alone moves the predictions to r = 0.57-0.73 against each
@@ -155,7 +155,7 @@ def main() -> int:
                     choices=["pointwise", "listwise"])
     ap.add_argument("--framings", type=int, default=1)
     ap.add_argument("--samples", type=int, default=8)
-    ap.add_argument("--temperature", type=float, default=0.85)
+    ap.add_argument("--temperature", type=float, default=0.5)
     ap.add_argument("--top-p", type=float, default=0.95)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--limit", type=int, default=None)

@@ -245,8 +245,8 @@ Pearson r = +0.9941 over the 208 cells. Full account:
 **To reproduce either one**, add or remove `--population`:
 
 ```bash
-python forecast/run_vllm.py --label B_pop_on_v2 --population --go   # submitted
-python forecast/run_vllm.py --label A_pop_off_v2             --go   # control
+python forecast/run_vllm.py --label B_pop_on_t050_uv  --temperature 0.5 --population --go   # submitted
+python forecast/run_vllm.py --label A_pop_off_t050_uv --temperature 0.5              --go   # control
 ```
 
 Each run writes to `forecast/runs/<run date>_<label>/`.
@@ -503,12 +503,12 @@ python forecast/run_vllm.py --model Qwen/Qwen3.8-27B \
 # 3. The real run. It costs $0.00. --population makes the SUBMITTED variant B.
 python forecast/run_vllm.py --model Qwen/Qwen3.8-27B \
     --temperature 0.5 --samples 8 --population --go \
-    --label B_pop_on_v2
+    --label B_pop_on_t050_uv
 
 # 3b. The control variant A. The same, without the population block.
 python forecast/run_vllm.py --model Qwen/Qwen3.8-27B \
     --temperature 0.5 --samples 8 --go \
-    --label A_pop_off_v2
+    --label A_pop_off_t050_uv
 
 # 4. Build the 208 rows and print the audits make check cannot make.
 #    WITHOUT --out this writes AUDIT.txt only. It writes NO prediction file.

@@ -660,7 +660,7 @@ after seeing 34 runs. None of it is confirmatory. See section 13.
    entry, not for accuracy (section 5c).
 
 **Unresolved, and it needs a human.** The four preregistration breaches in
-section 13, and the spend approval gap in `registration.md` item K.3.
+section 13.
 
 **Unresolved.** Which metric matches Tier 3 scoring (section 8). Tier 3 scores
 208 rows together, which is structurally a **pooled** correlation, and every

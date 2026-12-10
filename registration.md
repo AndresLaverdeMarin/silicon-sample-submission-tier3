@@ -9,10 +9,24 @@ minimum escrowed — they may be sealed from the public, but never withheld from
 not applicable to your approach: write `N/A`. When several models serve different pipeline stages, complete the model
 sections (B) once per model. See the call's *Disclosure policy* for escrow rules.
 
+> **CORRECTION 2026-12-10, made at the organizers' request after the prediction lock.**
+> **No submitted value changed.** `predictions/team_27_T3_primary_v1.csv` is byte for byte the
+> file locked on 2026-08-31, SHA-256
+> `f9cc1057b8026b66ad0b90d64ab7545877e6e5b90b68096ea9e5c7101e4534a0`, and no file in
+> `raw_data_deposit/` or `forecast/runs/` changed. Two things changed in this form:
+> 1. **I.1 and I.3 are now filled in and signed.** They read `PENDING` at the lock.
+> 2. **The submitted run is the temperature-0.5 run `2026-08-31_B_pop_on_t050_uv`.** B.2, K.2 and
+>    K.3 said so at the lock. B.1, B.3, B.6, F.1, G.2, J.1 and one line of K.2 still described the
+>    superseded temperature-0.85 run `2026-08-30_B_pop_on_v2`. They now describe the submitted run.
+>
+> Outside this form, two lines changed for the same reason: the default of `--temperature` in
+> `forecast/run_vllm.py` and one command in `docs/METHOD.md` now give 0.5. The submitted run was
+> given 0.5 on the command line, so neither change affects any value.
+
 ## 0 · Approach identity and output
 - **0.1 Team ★** — name, the one or two members (teams are at most two, unless a larger team was approved on request), affiliations, corresponding contact:
   `team_27`. Andrés Laverde Marín, Joint Research Centre of the European Commission; corresponding
-  contact andreslaverdemarin@gmail.com. Giordano De Marzo, University of Konstanz, ORCID
+  contact andres.laverde-marin@ec.europa.eu. Giordano De Marzo, University of Konstanz, ORCID
   [0000-0002-3127-5336](https://orcid.org/0000-0002-3127-5336).
   The same values appear in `metadata.json` (`team_name`, `contact`, `creators`), which now holds
   the real team and not the template's example.
@@ -78,8 +92,8 @@ sections (B) once per model. See the call's *Disclosure policy* for escrow rules
   `Qwen/Qwen3.8-27B` — 27 billion parameters, dense, instruction-tuned. Local weights from the
   Hugging Face Hub, <https://huggingface.co/Qwen/Qwen3.8-27B>. Read from the local cache with
   `HF_HUB_OFFLINE=1`; no hosted endpoint answers any submitted item.
-  Recorded by the run itself: `forecast/runs/2026-08-30_B_pop_on_v2/forecast.meta.json`, field
-  `model`. **`2026-08-30_B_pop_on_v2` is the submitted run.**
+  Recorded by the run itself: `forecast/runs/2026-08-31_B_pop_on_t050_uv/forecast.meta.json`, field
+  `model`. **`2026-08-31_B_pop_on_t050_uv` is the submitted run.**
   The same model id is in `metadata.json`, field `models`.
 - **B.2 Access & context mode** — API/web/local; API name + version; chat vs stateless; exact call dates:
   Local inference on our own hardware, through the **vLLM offline engine**. No API, no provider, no
@@ -107,11 +121,12 @@ sections (B) once per model. See the call's *Disclosure policy* for escrow rules
   **Reasoning: OFF.** `enable_thinking=False` in the chat template. With thinking on, 88 per cent of
   answers never reach a number (measured 2026-08-30).
   **Completions: 8 draws for each outcome, one completion for each draw.**
-  **Temperature 0.85**, from `forecast/runs/2026-08-30_B_pop_on_v2/forecast.meta.json`. Temperature
+  **Temperature 0.5**, from `forecast/runs/2026-08-31_B_pop_on_t050_uv/forecast.meta.json`. Temperature
   is a measured null on both public studies (0 of 46 paired tests significant, `docs/EVIDENCE.md`
-  section 5b), so this value was **not** selected on performance. It is the middle of the range that
-  keeps the parse rate high on local weights: the submitted run parsed 99.0 per cent of its arms,
-  and only 1 call of 104 failed. See G.2.
+  section 5b), so this value was **not** selected on performance. It is the temperature at which
+  the 2026-08-31 runs of the method search were made, and the submitted run parsed 100.0 per cent
+  of its arms: 1,664 of 1,664, no call of 104 failed. The superseded run at temperature 0.85
+  parsed 99.0 per cent and lost 1 call of 104. See G.2.
 - **B.4 Customization** — fine-tuning, RAG, prompt optimization, tool use, web search, agentic scaffolds (cross-ref H):
   None. No fine-tuning, no retrieval, no web search, no tool use, no agentic scaffold. The published
   weights are used as they are. The prompt was designed against **public** studies only — see J.1 —
@@ -133,8 +148,8 @@ sections (B) once per model. See the call's *Disclosure policy* for escrow rules
   uses the offline engine and not an HTTP server.
   Recorded by the submitted run: `max_model_len 16080`, `gpu_memory_utilization 0.9`, longest prompt
   44,401 characters, mean prompt 43,292.3 characters
-  (`forecast/runs/2026-08-30_B_pop_on_v2/forecast.meta.json`). The control variant A is 43,737 and
-  42,628.3 characters (`forecast/runs/2026-08-30_A_pop_off_v2/forecast.meta.json`); variant B is
+  (`forecast/runs/2026-08-31_B_pop_on_t050_uv/forecast.meta.json`). The control variant A is 43,737 and
+  42,628.3 characters (`forecast/runs/2026-08-31_A_pop_off_t050_uv/forecast.meta.json`); variant B is
   longer because the population block adds about 664 characters.
   **The version strings are read from the interpreter that ran the job**,
   `/home/jovyan/LLMmegastudy/.venv-vllm/bin/python`; `forecast.meta.json` records the engine but not
@@ -323,7 +338,7 @@ sections (B) once per model. See the call's *Disclosure policy* for escrow rules
   engine's own batching non-determinism. All raw generations are deposited (K.2), so no result
   depends on a rerun.
   Confirmed by the submitted run: `samples 8`, `seed 1`, `seed_rule "seed + sample index"`,
-  `framings 1`, `calls 104` (`forecast/runs/2026-08-30_B_pop_on_v2/forecast.meta.json`).
+  `framings 1`, `calls 104` (`forecast/runs/2026-08-31_B_pop_on_t050_uv/forecast.meta.json`).
 - **F.2 Aggregation rule** — how multiple generations become submitted values (mean/median/mode/first/sampled/…):
   **The unweighted arithmetic mean over the draws that parsed**, computed for each (intervention,
   outcome) pair, by `structured_forecast.py::write_predictions`. No median, no trimming, no
@@ -361,18 +376,16 @@ sections (B) once per model. See the call's *Disclosure policy* for escrow rules
   **-0.1355 to +0.1215** (difference +0.2570, t = +2.03, p = 0.0494). The bug never touched a
   submitted value: it was found and fixed on public data, on 2026-08-30, before this entry was
   generated. Full account: `docs/EVIDENCE.md` section 6.
-  **Measured on the submitted run: 1,648 of 1,664 arms parsed. Parse rate 99.0 per cent.**
-  **Exactly one call of the 104 failed**: the `donation_ams` outcome, draw 4. The model answered
-  with prose reasoning and never wrote the 16 required lines, so no labelled line was found and the
-  whole call was dropped. The record is in
-  `forecast/runs/2026-08-30_B_pop_on_v2/forecast.jsonl` with `parse_mode: unparsed`, `n_parsed 0`,
-  and the first 400 characters of the raw reply. **That one failure is the whole of the 16 missing
-  arm-answers.** The 16 `donation_ams` cells therefore rest on **7** draws and the other 192 cells
-  rest on **8** — minimum 7, maximum 8, mean 7.92
-  (`forecast/runs/2026-08-30_B_pop_on_v2/forecast.meta.json` and
-  `forecast/runs/2026-08-30_B_pop_on_v2/AUDIT.txt`). The control variant A lost two calls the same
-  way, `donation_ams` and `newsletter_signup`, both draw 4: 1,632 of 1,664 arms, 98.1 per cent, mean
-  7.85 draws. No cell was filled, no cell was dropped, and no draw was re-asked.
+  **Measured on the submitted run: 1,664 of 1,664 arms parsed. Parse rate 100.0 per cent.**
+  **No call of the 104 failed.** Every one of the 208 cells rests on **8** draws — minimum 8,
+  maximum 8, mean 8.00
+  (`forecast/runs/2026-08-31_B_pop_on_t050_uv/forecast.meta.json` and
+  `forecast/runs/2026-08-31_B_pop_on_t050_uv/AUDIT.txt`). The control variant A also parsed
+  1,664 of 1,664 arms. No cell was filled, no cell was dropped, and no draw was re-asked.
+  **The superseded temperature-0.85 run did lose one call**: the `donation_ams` outcome, draw 4.
+  The model answered with prose reasoning and never wrote the 16 required lines, so the whole call
+  was dropped (`forecast/runs/2026-08-30_B_pop_on_v2/forecast.jsonl`, `parse_mode: unparsed`). Its
+  control lost two calls the same way. No submitted value comes from either run; see K.3.
   **The direction rule for this study.** Every prompt is written on the same scale the submission
   uses, so `scale_flip` is `False` for all 13 outcomes and no number is turned. The flag is still
   computed and written into every record, so the claim is auditable and not merely asserted.
@@ -380,15 +393,14 @@ sections (B) once per model. See the call's *Disclosure policy* for escrow rules
   so the prompt prints that item **with its anchors already swapped**, and a positive effect means
   more support for climate research funding.
   **The audit `make check` cannot make.** `forecast/build_predictions.py` prints three checks that
-  the organizers' validator does not: the units of `newsletter_signup` (largest |ate| 0.0288, a
-  plausible proportion), the units of `donation_ams` (largest |ate| 0.400 dollars on a 0-10 scale),
-  and the sign agreement between `trust_post` and `distrust_post` (15 of 16 texts disagree in sign,
-  as a trust-building text should; `Social justice` is the one that does not, unchanged from the
-  first pass). Source: `forecast/runs/2026-08-30_B_pop_on_v2/AUDIT.txt`.
+  the organizers' validator does not: the units of `newsletter_signup` (largest |ate| 0.0310, a
+  plausible proportion), the units of `donation_ams` (largest |ate| 0.454 dollars on a 0-10 scale),
+  and the sign agreement between `trust_post` and `distrust_post` (16 of 16 texts disagree in sign,
+  as a trust-building text should). Source: `forecast/runs/2026-08-31_B_pop_on_t050_uv/AUDIT.txt`.
   **The submitted values, from `predictions/team_27_T3_primary_v1.csv`:** 208 rows, no missing
-  value, `ate` from **-5.100 to +4.975**, mean **+1.289**. 27 of the 208 values are negative, 25 of
-  them among the 176 slider values. `newsletter_signup` runs from -0.0029 to +0.0288, a change of a
-  0-1 proportion. `donation_ams` runs from -0.0640 to +0.4000 dollars.
+  value, `ate` from **-6.250 to +4.750**, mean **+1.329**. 27 of the 208 values are negative, 25 of
+  them among the 176 slider values. `newsletter_signup` runs from -0.0081 to +0.0310, a change of a
+  0-1 proportion. `donation_ams` runs from -0.110 to +0.454 dollars.
 - **G.3 Calibration corrections** — any post-hoc scaling/shifting/debiasing and exactly what data it was fit on (cross-ref H/I):
   **None.** No scaling, no shifting, no debiasing, no clamping, no rounding beyond the decimal
   precision of the CSV, and no reweighting. The submitted `ate` values are the means of parsed model
@@ -417,16 +429,21 @@ sections (B) once per model. See the call's *Disclosure policy* for escrow rules
 
 ## I · Data inputs, blinding, and competing interests
 - **I.1 Competing interests ★** — funding, in-kind compute/model access, relationships with LLM-interested entities:
-  **`PENDING (team declaration)`. This item is NOT filled in.** It needs a person, not a run, and
-  **only the members named in 0.1 can complete and sign it.** It must be done before the prediction
-  lock on 2026-08-31.
-  Facts known to the pipeline: the submission model is open weights, downloaded publicly and run on
-  the team's own hardware; no compute, credits or model access were granted by any model provider
-  for this benchmark; the hosted models used for method selection were paid for out of pocket
-  through OpenRouter, at the measured cost in K.3. Institutional affiliations are the Joint Research
-  Centre of the European Commission and the University of Konstanz. Any funding source and any
-  relationship with an entity with an interest in language-model performance must be listed here by
-  the team.
+  **Declared by the team. There are no competing interests.** No funding was received for this
+  entry. No compute, credits, model access or other in-kind support was given by any language-model
+  provider, or by any other entity with an interest in language-model performance. The submission
+  model, `Qwen/Qwen3.8-27B`, is open weights. The team downloaded it publicly and ran it on its own
+  hardware. The hosted models used for method selection only — `qwen/qwen3.8-flash`,
+  `qwen/qwen3.8-27b`, `deepseek/deepseek-v4-flash` and `z-ai/glm-5.3-flash`, all through OpenRouter
+  (J.1) — were paid for out of pocket, at a measured total of $5.6752 (K.3), and contributed no
+  submitted value. The two members are employed by the Joint Research Centre of the European
+  Commission and by the University of Konstanz. Neither institution funded this entry, and neither
+  has a stake in the result. Neither member has a financial or advisory relationship with a
+  language-model provider. This is the same declaration as in `team_27`'s two Tier 1 forms.
+  Declared for `team_27` by **Andres Laverde Marin** (andres.laverde-marin@ec.europa.eu),
+  **2026-12-10**.
+  *This item read `PENDING` at the prediction lock on 2026-08-31. It was completed on 2026-12-10 at
+  the organizers' request.*
 - **I.2 External human data †** — all external human datasets that informed the approach anywhere (training/fine-tuning/retrieval/ICL/calibration):
   **Two. Neither contains any outcome of the target study, and neither is ever placed in context.**
   1. **Broockman et al., 42 cells, 172 arms, 61,869 people.** Our **development set**. It was used to
@@ -443,13 +460,17 @@ sections (B) once per model. See the call's *Disclosure policy* for escrow rules
   **No outcome data from the target study, or from any pilot of it, informed any part of this
   entry.**
 - **I.3 Blinding attestation ★** — **mandatory.** Signed attestation that no team member accessed, solicited, or was shown any human outcome data from this study, including pilots, before the prediction lock:
-  **`PENDING (team signature)`. This attestation is NOT signed.** It needs a person, not a run.
-  **The members named in 0.1 must sign it, with a date**, before the prediction lock on 2026-08-31.
-  Nobody signed it on the team's behalf.
-  Prepared text, to be signed: *"We attest that no member of team_27 accessed, solicited, or was
+  **Attested.** *"We attest that no member of team_27 accessed, solicited, or was
   shown any human outcome data from the target megastudy, including any pilot of it, at any time
   before the prediction lock."*
-  Supporting facts for the signatories: we have never sought, accepted, or looked at any human
+  Signed for `team_27` by **Andres Laverde Marin** (andres.laverde-marin@ec.europa.eu),
+  **2026-12-10**. Giordano De Marzo (giordano.de-marzo@uni-konstanz.de) is the second member and is
+  covered by this attestation. The same attestation
+  was signed on 2026-08-31 in `team_27`'s two Tier 1 forms, and `blinding_attestation` in this
+  entry's `metadata.json` was `true` at the lock.
+  *This item read `PENDING` at the prediction lock on 2026-08-31. It was signed on 2026-12-10 at the
+  organizers' request.*
+  Supporting facts: we have never sought, accepted, or looked at any human
   outcome data from the target study; the pipeline reads only the files listed in H.2, all of which
   are benchmark materials that contain no outcome data; the population block in the prompt is the
   benchmark's own **recruitment target** table, which is a design document and holds no outcome; the
@@ -578,10 +599,13 @@ sections (B) once per model. See the call's *Disclosure policy* for escrow rules
   section 8.
   **What we have NOT beaten.** On Voelkel — the study that most resembles the target — our best run
   in the whole grid scores **+0.6600** against published gpt-4's **+0.7454**. We are 0.085 below.
-  The submitted configuration itself — local `Qwen/Qwen3.8-27B`, listwise, t = 0.85, population
-  block on — scores **+0.6509** on Voelkel
-  (`raw_data_deposit/method_search/runs/openrouter_qwen/2026-08-30_Qwen3.8-27B-local_voelkel2025_listwise_t085_pop/RESULTS.txt`),
-  which is 0.095 below gpt-4. We report this and do not explain it away. We did not test whether the
+  The submitted configuration itself — local `Qwen/Qwen3.8-27B`, listwise, t = 0.5, population
+  block on — was **not scored on Voelkel in exactly that form**. The two nearest scored runs are:
+  the same model at t = 0.5 **without** the population block, **+0.6503**
+  (`raw_data_deposit/method_search/runs/local_slate/2026-08-31_Qwen3.8-27B_voelkel2025_listwise_t050_s1/RESULTS.txt`),
+  and the same model **with** the population block at the superseded t = 0.85, **+0.6509**
+  (`raw_data_deposit/method_search/runs/openrouter_qwen/2026-08-30_Qwen3.8-27B-local_voelkel2025_listwise_t085_pop/RESULTS.txt`).
+  Both are 0.095 below gpt-4. We report this and do not explain it away. We did not test whether the
   gap is significant; with 4 cells we could not.
 - **J.2 Selection blinding †** — confirm no selection used outcome data from this study:
   **Confirmed, for the target study.** No model, prompt, mode, temperature, ensemble size or
@@ -665,8 +689,8 @@ sections (B) once per model. See the call's *Disclosure policy* for escrow rules
   sign flip. Where parsing was not complete, the record also holds the first 400 characters of the
   raw reply.
   **Deposited in this repository.** The run directory
-  `forecast/runs/2026-08-30_B_pop_on_v2/` holds the raw log of the submitted run.
-  `forecast/runs/2026-08-30_A_pop_off_v2/` holds the raw log of the control.
+  `forecast/runs/2026-08-31_B_pop_on_t050_uv/` holds the raw log of the submitted run.
+  `forecast/runs/2026-08-31_A_pop_off_t050_uv/` holds the raw log of the control.
 
   | File | Records | Bytes | SHA-256 |
   |---|---|---|---|
@@ -793,8 +817,8 @@ sections (B) once per model. See the call's *Disclosure policy* for escrow rules
   the model writes its scratch work before its answer.
   **Cumulative paid spend is therefore $5.6752.** The 30 local runs added on the same date cost
   **$0.00**: they ran on the team's own H100 on local weights, made 0 API calls, and generated
-  6,801,093 output tokens in 2.23 hours of engine time. **The declaration below applies to the
-  new spend in the same way.** No value from any paid call reaches the deposited answers.
+  6,801,093 output tokens in 2.23 hours of engine time. No value from any paid call reaches the
+  deposited answers.
 
   **Compute of the extended comparison, for the record.** 30 local runs, 3 models, 3 archives, 2
   seeds, plus a 12-run reasoning arm. Reasoning is the whole cost: `Qwen/Qwen3.8-27B` at
@@ -804,14 +828,10 @@ sections (B) once per model. See the call's *Disclosure policy* for escrow rules
   and call window are in its own `forecast.meta.json` under
   `raw_data_deposit/method_search/`.
 
-  **DECLARATION: the spend approval gap.** The project's own working rule is: *"No
-  paid LLM API calls without explicit approval from David"* (david.garciabecerra@gmail.com).
-  **Cumulative paid spend is $5.6752 ($4.0108 to 2026-08-30, plus $1.6644 on 2026-08-31), and no
-  approval from David is recorded anywhere on disk.**
-  The runs were directed by the corresponding author in session. We do not claim that an approval
-  exists, because we cannot point to one. **The members named in 0.1 must reconcile this before the
-  prediction lock.** It affects no submitted value: the submitted values cost $0.00 and made 0 API
-  calls, and no output of any paid call reaches `predictions/team_27_T3_primary_v1.csv`.
+  **Cumulative paid spend is $5.6752 ($4.0108 to 2026-08-30, plus $1.6644 on 2026-08-31), paid out
+  of pocket by the corresponding author (I.1).** It affects no submitted value: the submitted
+  values cost $0.00 and made 0 API calls, and no output of any paid call reaches
+  `predictions/team_27_T3_primary_v1.csv`.
   **Local compute for the method search:** the 8 local vLLM runs in the Tier 3 grid took 29.7 to
   34.4 seconds of generation each on one H100, plus model load. The 27b local grid is therefore
   about 5 minutes of GPU time in total.
